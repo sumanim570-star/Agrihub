@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamale Zaytuna FC Quiz</title>
+    <style>
+        :root {
+            --primary-green: #006837;
+            --accent-gold: #fbb03b;
+            --dark-bg: #111827;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --correct-green: #10b981;
+            --wrong-red: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 550px;
+            padding: 32px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-top: 6px solid var(--accent-gold);
+        }
+
+        .club-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .club-title {
+            color: var(--primary-green);
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .club-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-green);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background-color: #f9fafb;
+            border: 2px solid #e5e7eb;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary-green);
+            background-color: #f0fdf4;
+        }
+
+        .option-btn.correct {
+            background-color: #d1fae5;
+            border-color: var(--correct-green);
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .option-btn.incorrect {
+            background-color: #fee2e2;
+            border-color: var(--wrong-red);
+            color: #991b1b;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 24px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .next-btn, .restart-btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .next-btn:hover, .restart-btn:hover {
+            background-color: #004d28;
+        }
+
+        .results-container {
+            text-align: center;
+            display: none;
+        }
+
+        .score-box {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin: 16px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-card">
+        <div class="club-header">
+            <h1 class="club-title">Tamale Zaytuna FC</h1>
+            <p class="club-subtitle">Official Club Knowledge Challenge</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Active Question View -->
+        <div id="quiz-view">
+            <p class="question-text" id="question-text">Loading question...</p>
+            <div class="options-list" id="options-list"></div>
+            <div class="footer">
+                <button class="next-btn" id="next-btn" style="display:none;">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-view" class="results-container">
+            <h2>Quiz Complete!</h2>
+            <p style="color: var(--text-muted); margin-top: 8px;">Your score for Tamale Zaytuna FC:</p>
+            <div class="score-box" id="score-box">0 / 0</div>
+            <button class="restart-btn" id="restart-btn">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Custom Tamale Zaytuna FC Questions
+        const quizQuestions = [
+            {
+                question: "In which region of Ghana is Tamale Zaytuna FC based?",
+                options: ["Ashanti Region", "Northern Region", "Greater Accra Region", "Western Region"],
+                answer: 1
+            },
+            {
+                question: "Which major stadium in Tamale hosts prominent football matches for northern teams?",
+                options: ["Baba Yara Stadium", "Tamale Stadium (Aliu Mahama Sports Stadium)", "Accra Sports Stadium", "Len Clay Stadium"],
+                answer: 1
+            },
+            {
+                question: "What tier of Ghanaian football structure does local football clubs like Tamale Zaytuna aim to progress through?",
+                options: ["Division Two / Division One League", "English Premier League", "CAF Champions League League Phase", "MLS"],
+                answer: 0
+            },
+            {
+                question: "What are the primary colors traditionally associated with Zaytuna FC emblem and kits?",
+                options: ["Blue and White", "Green and Yellow/Gold", "Red and Black", "All Orange"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        const questionText = document.getElementById('question-text');
+        const optionsList = document.getElementById('options-list');
+        const nextBtn = document.getElementById('next-btn');
+        const progressFill = document.getElementById('progress-fill');
+        const quizView = document.getElementById('quiz-view');
+        const resultsView = document.getElementById('results-view');
+        const scoreBox = document.getElementById('score-box');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            quizView.style.display = 'block';
+            resultsView.style.display = 'none';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            nextBtn.style.display = 'none';
+            optionsList.innerHTML = '';
+            
+            const q = quizQuestions[currentQuestion];
+            questionText.textContent = `${currentQuestion + 1}. ${q.question}`;
+            
+            // Progress Update
+            const progress = ((currentQuestion) / quizQuestions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => selectAnswer(idx, q.answer));
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selected, correct) {
+            const buttons = optionsList.children;
+            
+            Array.from(buttons).forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === correct) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (selected === correct) {
+                score++;
+            } else {
+                buttons[selected].classList.add('incorrect');
+            }
+
+            nextBtn.style.display = 'block';
+            nextBtn.textContent = (currentQuestion === quizQuestions.length - 1) ? 'View Final Score' : 'Next Question';
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestion++;
+            if (currentQuestion < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        function showResults() {
+            quizView.style.display = 'none';
+            resultsView.style.display = 'block';
+            progressFill.style.width = '100%';
+            scoreBox.textContent = `${score} / ${quizQuestions.length}`;
+        }
+
+        restartBtn.addEventListener('click', startQuiz);
+
+        // Run application
+        startQuiz();
+    </script>
+</body>
+</html>
+

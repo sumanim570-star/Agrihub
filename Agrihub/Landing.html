@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agric-Tech | Smart Farming Solutions</title>
+    <link rel="stylesheet" href="Landing.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main">
+        <header class="navbar">
+            <a href="#" class="logo">
+                <img src="images/LOGO 2.png" alt="Agric-Tech logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="logo-text">
+                    <span class="logo-icon">🌱</span>
+                    Agric-Tech
+                </span>
+            </a>
+
+            <button class="menu-toggle" aria-label="Toggle menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li class="dropdown">
+                        <select name="project" aria-label="Project menu">
+                            <option>Project</option>
+                            <option>Gallery</option>
+                            <option>Gallery Details</option>
+                        </select>
+                    </li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#page">Page</a></li>
+                    <li><a href="#contacts">Contacts</a></li>
+                </ul>
+                <button class="cta-btn">Get a Quote</button>
+            </nav>
+        </header>
+
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="badge">Innovating Agriculture</span>
+                <h1>Growing the Future with <span>Smart Farming</span></h1>
+                <p>
+                    We combine modern technology with sustainable practices to help farmers
+                    increase yields, reduce waste, and build a greener tomorrow.
+                </p>
+                <div class="hero-actions">
+                    <button class="cta-btn">Get a Quote</button>
+                    <a href="#services" class="secondary-btn">Explore Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>500+</strong>
+                        <span>Farms Supported</span>
+                    </div>
+                    <div class="stat">
+                        <strong>98%</strong>
+                        <span>Client Satisfaction</span>
+                    </div>
+                    <div class="stat">
+                        <strong>24/7</strong>
+                        <span>Expert Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=80"
+                    alt="Modern agriculture technology in a green field"
+                >
+                <div class="image-card">
+                    <span class="card-icon">🚜</span>
+                    <div>
+                        <strong>Precision Farming</strong>
+                        <p>Data-driven decisions for better harvests</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="services">
+            <div class="section-header">
+                <h2>What We Offer</h2>
+                <p>End-to-end solutions designed for modern agriculture</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1574943320215-04808c0f0e4a?auto=format&fit=crop&w=600&q=80"
+                        alt="Crop monitoring in the field"
+                    >
+                    <div class="feature-body">
+                        <h3>Crop Monitoring</h3>
+                        <p>Track soil health, moisture, and growth patterns in real time.</p>
+                    </div>
+                </article>
+                <article class="feature-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1464226184884-fa280b87c0d5?auto=format&fit=crop&w=600&q=80"
+                        alt="Smart irrigation system"
+                    >
+                    <div class="feature-body">
+                        <h3>Smart Irrigation</h3>
+                        <p>Automated watering systems that save water and boost productivity.</p>
+                    </div>
+                </article>
+                <article class="feature-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80"
+                        alt="Sustainable farming landscape"
+                    >
+                    <div class="feature-body">
+                        <h3>Sustainable Growth</h3>
+                        <p>Eco-friendly tools and practices for long-term farm success.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta-banner">
+            <div class="cta-banner-content">
+                <h2>Ready to transform your farm?</h2>
+                <p>Talk to our experts and get a customized plan for your land.</p>
+            </div>
+            <button class="cta-btn light">Contact Us Today</button>
+        </section>
+
+        <footer class="footer" id="contacts">
+            <p>&copy; 2026 Agric-Tech. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("nav-menu").classList.toggle("open");
+        }
+    </script>
+</body>
+</html>

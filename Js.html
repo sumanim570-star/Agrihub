@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1 id="head">Hello World!</h1>
+    <button onclick="document.write(5 + 6);">Click Me</button>
+    <button onclick="myFunction()">Click this</button>
+
+<button onclick="hideText()">Click Text</button>
+    <P id="para">Hi, i am Mohammed and this is just my trial text.</P>
+
+    <ul id="list"></ul>
+
+   
+
+    <script>
+       
+        document.getElementById("head").innerHTML = "Welcom to Hopin!"
+        document.getElementById("head").style.fontSize="5rem";
+
+        window.alert("Hello World")
+        document.write(5 + 6);
+        console.log("Hello World");
+
+
+        var x = 10;
+        var y = 6;
+        var sum = y + x;
+        console.log(sum);
+        let  usename = "Mohammed"
+        let  age = 15;
+
+
+        console.log("my name is " + usename + " " + "and my age is " + age );
+
+
+        //operators used in js
+        // + * - / % ++ --
+
+        //logical operators
+        // == === !== > < <= >= ?
+
+
+        // const
+        var name = "Mohammed";
+        var number = 25;
+
+        if(number >= 10){
+              console.log("your number is higher")
+        }else{
+             console.log("your number is lower")
+        }
+
+        // function
+
+        function myFunction(){
+            console.log("This is my first function test");
+        }
+
+        function hideText(){
+            document.getElementById("para").style.display = "none";
+            
+        }
+
+              var myArray= [3,"Adam", "Ama",7,8,8];
+
+
+              const list = document.getElementById("list");
+              for(var i = 0; i<= myArray.length; i++){
+                list.innerHTML += "<li>" + myArray[1] + "</li>";
+            }
+
+              for(var i = 0; i<= myArray.length; i++){
+                console.log(myArray[i]);
+              }
+
+
+                console.log(myArray);
+              console.log(myArray[1]);
+
+              for( var i = 0; i<= 10; i++){
+                    console.log(i);
+
+                }
+
+                for( var i = 0; i<= 20; i++){
+                if(i%2 == 0){
+                console.log(i + " is even");
+              }
+            }
+        //loops
+
+        // for loop
+        //while
+        //Do while
+
+        
+
+
+        </script>
+     
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamale Zaytuna Football Club | Official Site</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --primary: #006837;      /* Zaytuna Green */
+            --accent: #fbb03b;       /* Zaytuna Gold */
+            --dark-bg: #0b0f17;     /* Dark pitch vibe */
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-light: #f3f4f6;
+            --text-dim: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION BAR */
+        .tzfc-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 15, 23, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tzfc-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tzfc-logo span {
+            color: var(--primary);
+            background: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .tzfc-nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .tzfc-nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .tzfc-nav-link:hover {
+            color: var(--accent);
+        }
+
+        /* HERO SECTION */
+        .tzfc-hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(11, 15, 23, 0.95)),
+                        url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRmRPfoguqQ28ClGqjYWf9KkK4eMa_aGI_BV21Y0xHXvUDO_BagBnkHtYfToAYqFrlZK15RWI1KF6V9qlHnl0SJ4ldGKC6C2iju') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .tzfc-hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 104, 55, 0.8);
+        }
+
+        .tzfc-hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .tzfc-cta-btn {
+            background: var(--primary);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, background 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .tzfc-cta-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+
+        /* SECTIONS COMMON STYLING */
+        .tzfc-section {
+            padding: 80px 8%;
+        }
+
+        .tzfc-section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .tzfc-section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* FACILITIES & ENVIRONMENT GRID */
+        .tzfc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .tzfc-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .tzfc-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .tzfc-card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .tzfc-card-content {
+            padding: 20px;
+        }
+
+        .tzfc-card-title {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .tzfc-card-text {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* FIRST TEAM & SQUAD ROSTER */
+        .tzfc-player-card {
+            text-align: center;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        .tzfc-player-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .tzfc-player-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+
+        .tzfc-player-pos {
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        /* ADMISSION FORM SECTION */
+        .tzfc-form-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tzfc-form-group {
+            margin-bottom: 20px;
+        }
+
+        .tzfc-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .tzfc-form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: rgba(0, 0, 0, 0.4);
+            color: #fff;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .tzfc-form-control:focus {
+            border-color: var(--primary);
+        }
+
+        .tzfc-submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tzfc-submit-btn:hover {
+            background: var(--accent);
+            color: var(--dark-bg);
+        }
+
+        /* SUCCESS MESSAGE ALERT */
+        .tzfc-alert {
+            display: none;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .tzfc-footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="tzfc-header">
+        <a href="#" class="tzfc-logo"><span>TZFC</span> Tamale Zaytuna</a>
+        <ul class="tzfc-nav-links">
+            <li><a href="#about" class="tzfc-nav-link">About Us</a></li>
+            <li><a href="#facilities" class="tzfc-nav-link">Training Grounds</a></li>
+            <li><a href="#squad" class="tzfc-nav-link">Squad</a></li>
+            <li><a href="#admission" class="tzfc-nav-link">Academy Trial</a></li>
+        </ul>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="tzfc-hero">
+        <h1 class="tzfc-hero-title">Tamale Zaytuna FC</h1>
+        <p class="tzfc-hero-subtitle">The Pride of the North. Nurturing elite football talent through world-class facilities and tactical excellence.</p>
+        <a href="#admission" class="tzfc-cta-btn">Join The Academy</a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="tzfc-section">
+        <h2 class="tzfc-section-title">Club Overview</h2>
+        <div class="tzfc-grid">
+            <div class="tzfc-card">
+                <div class="tzfc-card-content">
+                    <h3 class="tzfc-card-title">Our Mission</h3>
+                    <p class="tzfc-card-text">Based in Tamale, Northern Ghana, Tamale Zaytuna FC is dedicated to discovering, training, and promoting young football players onto the national and international stage.</p>
+                </div>
+            </div>
+            <div class="tzfc-card">
+                <div class="tzfc-card-content">
+                    <h3 class="tzfc-card-title">Tactical Identity</h3>
+                    <p class="tzfc-card-text">We emphasize high-intensity pressing, fluid passing combinations, and disciplined physical conditioning inspired by top modern European academies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAINING GROUNDS & FACILITIES SECTION -->
+    <section id="facilities" class="tzfc-section">
+        <h2 class="tzfc-section-title">Training Complex & Facilities</h2>
+        <div class="tzfc-grid">
+            
+            <div class="tzfc-card">
+                <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRmRPfoguqQ28ClGqjYWf9KkK4eMa_aGI_BV21Y0xHXvUDO_BagBnkHtYfToAYqFrlZK15RWI1KF6V9qlHnl0SJ4ldGKC6C2iju" alt="Zaytuna Training Complex" class="tzfc-card-img">
+                <div class="tzfc-card-content">
+                    <h3 class="tzfc-card-title">Main Training Pitch</h3>
+                    <p class="tzfc-card-text">FIFA-grade hybrid grass pitch designed to withstand high-volume drills and intense squad tactical sessions year-round.</p>
+                </div>
+            </div>
+
+            <div class="tzfc-card">
+                <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSB2PLvdE0LN4F-5new2Y6i9o2pnqxRuGo-faet3XMqqBqPEc2b2S8yU6PeECmkksuJ6LpC5Ilz8ENfKAUI60apWFw-_3YskW3L" alt="Players at Training" class="tzfc-card-img">
+                <div class="tzfc-card-content">
+                    <h3 class="tzfc-card-title">Tactical Training Area</h3>
+                    <p class="tzfc-card-text">Dedicated small-sided pitch zones for possession games, agility drills, and technical ball control setups.</p>
+                </div>
+            </div>
+
+            <div class="tzfc-card">
+                <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcQEBV8hxVDQOEt2puM236Ri8YcXXhRMCdyXT9B72RDreRVtdvfmRrKadQn2Oc3ygzYYS8nUNrCsC44Bx01q9aGxhlwu1hUnN_m2" alt="Youth Academy Training" class="tzfc-card-img">
+                <div class="tzfc-card-content">
+                    <h3 class="tzfc-card-title">Academy Development Pitch</h3>
+                    <p class="tzfc-card-text">Specialized turf dedicated to U15, U17, and U20 talent development programs to prepare players for professional football.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FIRST TEAM SQUAD SECTION -->
+    <section id="squad" class="tzfc-section">
+        <h2 class="tzfc-section-title">Key Squad Players</h2>
+        <div class="tzfc-grid">
+            <div class="tzfc-player-card">
+                <div class="tzfc-player-number">01</div>
+                <div class="tzfc-player-name">Abdul-Rahman Fuseini</div>
+                <div class="tzfc-player-pos">Goalkeeper</div>
+            </div>
+            <div class="tzfc-player-card">
+                <div class="tzfc-player-number">04</div>
+                <div class="tzfc-player-name">Mohammed Alhassan</div>
+                <div class="tzfc-player-pos">Center Back</div>
+            </div>
+            <div class="tzfc-player-card">
+                <div class="tzfc-player-number">08</div>
+                <div class="tzfc-player-name">Ibrahim Yakubu</div>
+                <div class="tzfc-player-pos">Central Midfield</div>
+            </div>
+            <div class="tzfc-player-card">
+                <div class="tzfc-player-number">09</div>
+                <div class="tzfc-player-name">Salifu Baba</div>
+                <div class="tzfc-player-pos">Striker</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMISSION FORM SECTION -->
+    <section id="admission" class="tzfc-section">
+        <h2 class="tzfc-section-title">Academy Trial Admission</h2>
+        <div class="tzfc-form-container">
+            <div class="tzfc-alert" id="tzfc-form-alert">
+                Registration Successful! The Tamale Zaytuna FC scouting team will contact you shortly.
+            </div>
+            <form id="tzfc-trial-form">
+                <div class="tzfc-form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="tzfc-form-control" required placeholder="e.g. Kwame Mensah">
+                </div>
+                <div class="tzfc-form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" class="tzfc-form-control" required>
+                </div>
+                <div class="tzfc-form-group">
+                    <label for="position">Preferred Playing Position</label>
+                    <select id="position" class="tzfc-form-control" required>
+                        <option value="">Select Position</option>
+                        <option value="GK">Goalkeeper (GK)</option>
+                        <option value="DEF">Defender (CB/RB/LB)</option>
+                        <option value="MID">Midfielder (CM/CAM/CDM)</option>
+                        <option value="FWD">Forward (ST/LW/RW)</option>
+                    </select>
+                </div>
+                <div class="tzfc-form-group">
+                    <label for="phone">Phone Number / WhatsApp</label>
+                    <input type="tel" id="phone" class="tzfc-form-control" required placeholder="+233 XX XXX XXXX">
+                </div>
+                <div class="tzfc-form-group">
+                    <label for="prevClub">Previous Club / School Team (Optional)</label>
+                    <input type="text" id="prevClub" class="tzfc-form-control" placeholder="e.g. Northern Stars Academy">
+                </div>
+                <button type="submit" class="tzfc-submit-btn">Submit Trial Application</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="tzfc-footer">
+        <p>&copy; 2026 Tamale Zaytuna Football Club. All Rights Reserved. Tamale, Northern Region, Ghana.</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const trialForm = document.getElementById('tzfc-trial-form');
+            const alertBox = document.getElementById('tzfc-form-alert');
+
+            // Handle Admission Form Submission
+            trialForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent full page refresh
+
+                // Show dynamic success notification
+                alertBox.style.display = 'block';
+
+                // Reset form inputs after submission
+                trialForm.reset();
+
+                // Smooth scroll to the top of the alert
+                alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Auto hide message after 5 seconds
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

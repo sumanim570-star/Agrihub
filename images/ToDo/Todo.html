@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="Todo.css">
+</head>
+<body>
+    <div class="main">
+        <div class="app-card">
+            <header class="app-header">
+                <h1>Task Manager</h1>
+                <p class="subtitle">Stay organized, one task at a time</p>
+            </header>
+
+            <div class="content">
+                <div class="input-group">
+                    <input type="text" id="task" placeholder="What do you need to do?" autocomplete="off">
+                    <button type="button" onclick="addTask()">Add Task</button>
+                </div>
+
+                <div class="todo-list-wrapper">
+                    
+                    <ul id="list"></ul>
+                    <p class="empty-state" id="empty-state">No tasks yet. Add one above!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById("task");
+            const task = input.value.trim();
+
+            if (task === "") {
+                input.classList.add("shake");
+                setTimeout(() => input.classList.remove("shake"), 400);
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.className = "todo-item";
+            li.innerHTML = `
+                <span class="todo-text">${task}</span>
+                <button type="button" class="delete-btn" onclick="removeTask(this)" aria-label="Delete task">&times;</button>
+            `;
+
+            document.getElementById("list").appendChild(li);
+            input.value = "";
+            updateEmptyState();
+        }
+
+        function removeTask(button) {
+            button.closest("li").remove();
+            updateEmptyState();
+        }
+
+        function updateEmptyState() {
+            const list = document.getElementById("list");
+            const emptyState = document.getElementById("empty-state");
+            emptyState.style.display = list.children.length === 0 ? "block" : "none";
+        }
+
+        document.getElementById("task").addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+
+        updateEmptyState();
+    </script>
+</body>
+</html>
